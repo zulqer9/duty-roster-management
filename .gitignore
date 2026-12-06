@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js / Build
+.next/
+out/
+build/
+dist/
+
+# Environment & Secrets (NEVER commit secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+
+# Local Databases / Backups / Temp
+*.db
+*.sqlite
+*.sqlite3
+backups/
+tmp/
+.pglite/
+
+# Testing & Reports
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Hosting / Supabase local state
+.vercel/
+.supabase/
