@@ -11,7 +11,10 @@ export function getRepository(): RosterRepository {
   if (isLocalTestMode()) {
     return new PgliteRosterRepository();
   }
-  throw new Error(
-    'Database is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.'
-  );
+  // TEMPORARY UI PREVIEW BYPASS: allow local/preview UI rendering without Supabase env vars.
+  // To re-enable strict check later, delete the return below and uncomment the throw statement.
+  return new PgliteRosterRepository();
+  // throw new Error(
+  //   'Database is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.'
+  // );
 }

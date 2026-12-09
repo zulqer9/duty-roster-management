@@ -80,6 +80,33 @@ export default async function HomePage() {
       />
     );
   } catch (err) {
+    // TEMPORARY UI PREVIEW BYPASS: render PublicRosterClient fallback instead of blocking screen.
+    // Original blocking screen preserved below in comments so it can be restored easily.
+    void err;
+    const fallbackCalendar = buildMonthCalendar(year, month, []);
+    const fallbackDate =
+      fallbackCalendar.days[0]?.date ?? `${year}-${String(month).padStart(2, '0')}-01`;
+    return (
+      <PublicRosterClient
+        initialData={{
+          orgName: 'Duty Roster Management System (Preview)',
+          year,
+          month,
+          calendar: fallbackCalendar,
+          roster: null,
+          employees: [],
+          assignments: [],
+          balances: [],
+          dateStatus: {
+            date: fallbackDate,
+            statuses: [],
+            availableSuggestions: [],
+          },
+          availablePeriods: [],
+        }}
+      />
+    );
+    /*
     const msg = err instanceof Error ? err.message : 'Database setup required.';
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
@@ -92,5 +119,6 @@ export default async function HomePage() {
         </div>
       </div>
     );
+    */
   }
 }
